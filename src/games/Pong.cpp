@@ -76,7 +76,7 @@ bool Pong::_recalcPlayers() {
 
         this->_players[0]->border_1 = Vec2(0.2, 0.);
         this->_players[0]->border_2 = Vec2(0.2, 1.);
-        this->_players[0]->paddle = Vec2(0.1, 0.5);
+        this->_players[0]->paddle = Vec2(0.2, 0.5);
         this->_players[0]->normal = Vec2( 1.0, 0.0 );
 
     }
