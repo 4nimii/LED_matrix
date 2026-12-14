@@ -35,7 +35,7 @@ int main( int argc, char** argv ) {
 
     logger( 0, "-- LED Matrix Start --" );
 
-    std::vector<Game*> games = { new Pong(), new SpaceAdventure() };
+    std::vector<Game*> games = { new Pong( conf ), new SpaceAdventure() };
 
     logger( 0, "- Loaded games" );
 

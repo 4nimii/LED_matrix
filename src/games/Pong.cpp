@@ -8,10 +8,20 @@
 #include "logger.h"
 
 
-Pong::Pong() {
+Pong::Pong( Config* conf ) {
+
+    float ball_radius = std::stof(conf->get("pong_ball_radius"));
+    float paddle_size = std::stof(conf->get("pong_paddle_size"));
+
+    if ( paddle_size <= 0 || paddle_size > 1.)
+        paddle_size = 0.3;
+    if ( ball_radius <= 0 || ball_radius > 1. )
+        ball_radius = 0.01;
+
+    this->_paddle_size = paddle_size;
 
     this->_ball = new Pong_ball();
-    this->_ball->radius = 0.01;
+    this->_ball->radius = ball_radius;
     this->_ball->touched_by = nullptr;
     this->_ball->position.x = 0.5 - this->_ball->radius;
     this->_ball->position.y = 0.5 - this->_ball->radius;
@@ -143,8 +153,8 @@ bool Pong::render(Image* img) {
         }
 
         Vec2 point = Vec2(
-            (player->border_1.x - player->border_2.x) * 0.1,
-            (player->border_1.y - player->border_2.y) * 0.1
+            (player->border_1.x - player->border_2.x) * this->_paddle_size,
+            (player->border_1.y - player->border_2.y) * this->_paddle_size
         );
 
         img->drawTriangle(
@@ -209,8 +219,8 @@ bool Pong::update() {
     for ( Pong_player* player: this->_players ) {
 
         Vec2 half = Vec2(
-            (player->border_1.x - player->border_2.x) * 0.1,
-            (player->border_1.y - player->border_2.y) * 0.1
+            (player->border_1.x - player->border_2.x) * this->_paddle_size,
+            (player->border_1.y - player->border_2.y) * this->_paddle_size
         );
         Vec2 upper_paddle  = Vec2( player->paddle.x - half.x, player->paddle.y - half.y );
         Vec2 lower_paddle = Vec2( player->paddle.x + half.x, player->paddle.y + half.y );
@@ -222,7 +232,7 @@ bool Pong::update() {
             this->_ball->direction
         );
 
-        if ( distance( collision, player->paddle ) > 0.1 ) continue;
+        if ( distance( collision, player->paddle ) > this->_paddle_size ) continue;
         float side = (ball_next.x - collision.x) * player->normal.x + (ball_next.y - collision.y) * player->normal.y;
         if ( distance(this->_ball->position, collision) > this->_ball->radius && side > 0 ) continue;
 
