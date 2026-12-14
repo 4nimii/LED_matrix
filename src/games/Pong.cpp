@@ -214,6 +214,23 @@ bool Pong::update() {
 
     }
 
+    // Walls: with 1 player the right, top and bottom borders bounce the ball,
+    // with 2 players only the top and bottom ones, otherwise there are none.
+    // The ball position is the top-left corner of its circle.
+    if ( this->_players.size() == 1 || this->_players.size() == 2 ) {
+
+        float diameter = this->_ball->radius * 2;
+        Vec2 next = this->_ball->position + this->_ball->direction;
+
+        if ( ( next.y < 0 && this->_ball->direction.y < 0 ) ||
+             ( next.y + diameter > 1 && this->_ball->direction.y > 0 ) )
+            this->_ball->direction.y *= -1;
+
+        if ( this->_players.size() == 1 && next.x + diameter > 1 && this->_ball->direction.x > 0 )
+            this->_ball->direction.x *= -1;
+
+    }
+
     Vec2 ball_next = this->_ball->position + ( this->_ball->direction );
 
     for ( Pong_player* player: this->_players ) {
